@@ -67,6 +67,29 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+
+    /* These start hidden inline and are revealed by GSAP, which is skipped
+       under reduced motion. Show them, or the content never appears. */
+    [data-hero-kicker],
+    [data-hero-name],
+    [data-hero-title],
+    [data-hero-metrics],
+    [data-hero-chips] > *,
+    [data-hero-actions],
+    [data-hero-scroll],
+    [data-hero-orb-1],
+    [data-hero-orb-2],
+    [data-about-reveal],
+    [data-skill-card],
+    [data-project-num],
+    [data-project-body],
+    [data-exp-year],
+    [data-exp-content],
+    [data-contact-reveal] {
+      opacity: 1 !important;
+    }
+
+    [data-img-curtain] { display: none !important; }
   }
 }
 

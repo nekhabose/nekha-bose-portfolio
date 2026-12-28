@@ -15,15 +15,16 @@ const ragSuiteImg = new URL('./assets/images/rag-suite-card.svg', import.meta.ur
 const helmFinanceImg = new URL('./assets/images/helm-finance-card.svg', import.meta.url).href;
 const clinaraImg = new URL('./assets/images/clinara-card.svg', import.meta.url).href;
 const relaygridImg = new URL('./assets/images/relaygrid-card.svg', import.meta.url).href;
+const dexbotImg = new URL('./assets/images/dexbot-card.svg', import.meta.url).href;
 const callproofImg = new URL('./assets/images/callproof-card.svg', import.meta.url).href;
 
 export const profile = {
   name: 'Nekha Bose',
   title: 'Founding Engineer | Full-Stack | Agentic AI & LLM Systems | Cloud Architecture',
   summary:
-    'Founding engineer with 6+ years shipping production agentic AI for Fortune 100 clients and high-growth startups. I build governed AI, where deterministic, versioned logic owns every decision and language models assist only where they are safe, under human-in-the-loop approval, policy-gated actions, and audit-grade traceability.',
+    'Founding engineer with 6+ years of software engineering, the last two shipping production LLM agents. I have taken two AI products from zero to launch: Reine, an AI creative director for athletes, and Ultopia, a consumer health app. I build governed AI, where deterministic logic owns the decisions, models assist where they are safe, and people approve what matters.',
   about:
-    'I lead architecture and delivery of production AI platforms across React, TypeScript, Python, FastAPI, AWS, and GCP. I built a four-service AI platform at BreatheIT and migrated Nike supply-chain tooling to a lakehouse processing 50+ million records a day. My focus is governed AI: agentic and multi-agent systems where deterministic logic makes the decisions, the model assists only where it is safe, and every action is policy-gated, auditable, and reversible.',
+    'I am the primary engineer on Reine at Reine Collective, across the Claude agent backend, mobile apps, and web. Before that I built Ultopia at BreatheIT, taking a four-service AI platform from zero to the App Store in 4 months, and at Infosys I migrated Nike supply-chain tooling to a lakehouse processing 50+ million records a day. My focus is governed AI: multi-agent systems that are eval-gated, policy-gated, auditable, and measured in production.',
   location: 'San Francisco Bay Area',
   email: 'nekhabose1998@gmail.com',
   phone: '+1 312-874-9702',
@@ -38,29 +39,55 @@ export const profile = {
     'Cloud architecture and event-driven data systems',
   ],
   heroMetrics: [
-    { value: '6+', label: 'Years shipping production AI' },
+    { value: '6+', label: 'Years in software engineering' },
     { value: '50M+', label: 'Records/day at Nike scale' },
-    { value: '0 to launch', label: 'Ultopia in 4 months' },
-    { value: 'Fortune 100', label: 'Client tier' },
+    { value: '2', label: 'AI products taken from zero to launch' },
+    { value: '81%', label: 'Lower AI cost per turn on Reine' },
   ],
   achievements: [
-    'Founding engineer for Ultopia, taken from zero to App Store launch in 4 months.',
-    'Designed a Claude-powered agent layer with prompt caching that cut token cost 60 percent.',
+    'Primary engineer on Reine, an AI creative director for athletes, authoring about 60 percent of commits.',
+    'Cut Reine p95 reply time from 42s to 12s and AI cost per turn 81 percent, and raised eval pass rate from 57 to 90 percent.',
+    'Founding engineer for Ultopia, taken from zero to App Store launch in 4 months while leading 7 engineers.',
     'Migrated Nike supply-chain tooling to a lakehouse, cutting refresh latency 60 percent.',
-    'Led 7 engineers on a weekly production cadence across architecture, review, and release.',
   ],
 };
 
 export const experiences = [
   {
+    id: 'reine',
+    company: 'Reine Collective',
+    role: 'Founding Engineer',
+    period: 'Aug 2026 - Present',
+    location: 'Remote',
+    metrics: ['p95 reply 42s to 12s', '81% lower cost per turn', '57% to 90% eval pass rate', '39 of 39 injected bugs caught'],
+    bullets: [
+      'Built Reine, an agentic AI creative director for athletes, from architecture to launch as primary engineer (about 60 percent of commits) across the Claude agent backend, mobile apps, and web. For a launch athlete it lifted posting 124 percent and Instagram engagement 172 percent.',
+      'Rebuilt context assembly in the Claude agent core, with bounded tool-calling loops and schema-validated outputs, lifting prompt cache reads from 0 to 81 percent and cutting p95 reply time from 42s to 12s and cost per turn 81 percent.',
+      'Built the eval layer: real-model evals that raised conversation quality from a 57 to a 90 percent pass rate, release gates that caught 39 of 39 injected bugs, and cost and latency telemetry on 140,000 model calls.',
+      'Architected agent memory and RAG where every fact carries source, confidence, and version history, with zero false retractions across 64 memory evals.',
+      'Built a durable execution layer on PostgreSQL with idempotent retries, a reconciler, a dead-letter queue, and an outbox, so resumed video runs replay finished steps instead of paying for model calls again.',
+      'Built ticket-to-PR coding agents: Claude Code sessions in isolated git worktrees write code and tests and open pull requests behind CI gates, co-authoring about 88 percent of recent commits.',
+    ],
+    tech: [
+      'Claude',
+      'Claude Code',
+      'TypeScript',
+      'Cloudflare Workers',
+      'Supabase',
+      'PostgreSQL',
+      'RAG',
+      'LLM evals',
+    ],
+  },
+  {
     id: 'breatheit',
     company: 'BreatheIT',
     role: 'Founding Engineer',
-    period: 'Dec 2024 - Present',
+    period: 'Dec 2024 - Aug 2026',
     location: 'Remote',
     metrics: ['0 to launch in 4 months', '4 deployable services', '60% lower token cost', '31 native mobile screens'],
     bullets: [
-      'Architected and shipped Ultopia, a production lifestyle-intelligence platform spanning four deployable services on a single PostgreSQL source of truth with Redis WebSocket fan-out, taking it from zero to App Store launch in 4 months and reaching thousands of users across client and internal deployments.',
+      'Architected and shipped Ultopia, a production lifestyle-intelligence platform spanning four deployable services on a single PostgreSQL source of truth with Redis WebSocket fan-out, taking it from zero to App Store launch in 4 months.',
       'Designed a Claude-powered agent layer, one concierge orchestrating seven discipline specialists over a streaming tool-use loop with prompt caching that cut token cost 60 percent, under a hard human-in-the-loop invariant so no action writes without user confirmation.',
       'Built an event-sourced metric store feeding two scoring engines, a cold-start benchmark scorer and an adaptive personal scorer that weights leading signals over lagging outcomes, cut over from shadow to live across tens of thousands of user records with zero scoring regressions.',
       'Built a provider-integration framework spanning 75 providers across finance, health, wearables, and social, each normalized into canonical metrics through thin config and pure mappers across six auth patterns including SSRF-guarded self-host.',
@@ -134,11 +161,71 @@ export const experiences = [
 
 export const projects = [
   {
+    id: 'dexbot',
+    title: 'DexBot',
+    category: 'Robot Fleet Orchestration',
+    short:
+      'Robot fleet operations platform with telemetry, durable workflows, and a Claude agent harness, orchestrating a simulated fleet of up to 100 robots.',
+    thumb: dexbotImg,
+    hero: dexbotImg,
+    links: [{ label: 'GitHub', href: 'https://github.com/nekhabose/DexBot' }],
+    tech: [
+      'Rust (Axum)',
+      'Go',
+      'Python',
+      'React 19',
+      'Claude',
+      'LangGraph',
+      'Temporal',
+      'NATS',
+      'PostgreSQL (pgvector, TimescaleDB)',
+      'AWS CDK',
+    ],
+    metrics: [
+      'Up to 100 simulated robots',
+      'Rust, Go, Python, and React services',
+      'CI eval gate for agents',
+      'Temporal workflows with saga rollback',
+    ],
+    problem:
+      'Running a robot fleet means joining live telemetry, job assignment, long-running workflows, and AI agents that must not act without limits. Those pieces usually live in separate tools with no shared record of what happened.',
+    users:
+      'Designed for robot operations teams who need to monitor robots, assign work across a fleet, and use AI agents under clear budgets and controls.',
+    constraints: [
+      'Agents need token budgets, a kill switch, and prompt-injection scanning on everything they read.',
+      'Long-running fleet jobs must resume after a crash and undo completed steps on failure.',
+      'The browser talks to one public API; the Go and Python services stay behind it.',
+    ],
+    approach: [
+      'Built a Rust (Axum) core as the only public API, a Go orchestrator for job bidding and scheduling, and Python services for agents and vision.',
+      'Assigned jobs through a Contract-Net protocol where robots bid from their own live state and the lowest-cost eligible bid wins.',
+      'Built the agent harness on Claude, also available as a LangGraph graph, with a CI eval gate that blocks regressions.',
+    ],
+    architectureFlow: [
+      'Simulated robots and telemetry',
+      'Telemetry ingest into TimescaleDB',
+      'Rust core API and live streams',
+      'Go orchestrator and Temporal workflows',
+      'Python agent harness and eval gate',
+    ],
+    challenges: [
+      'Keeping workflow checkpoints in step with real job progress.',
+      'Limiting what agents can spend and do while keeping them useful.',
+      'Keeping four languages consistent through shared Protobuf contracts.',
+    ],
+    resultsTitle: 'Capabilities delivered',
+    results: [
+      'Fleet orchestration with bidding, human approval for critical jobs, failover, and task graphs.',
+      'Temporal workflows with checkpoints and saga rollback.',
+      'An agent platform with hybrid retrieval, guardrails, step-by-step replay, and gated prompt promotion.',
+    ],
+  },
+  {
     id: 'helm-finance-agent',
     title: 'Helm Finance Agent',
     category: 'Agentic Finance Automation',
     short:
-      'Autonomous finance copilot for SMBs that forecasts cash flow, drafts collections, codes vendor invoices, and reconciles the books, while keeping the owner at the helm through human-in-the-loop approvals.',
+      'Autonomous finance copilot for SMBs that forecasts cash flow, drafts collections, codes vendor invoices, and reconciles the books, while keeping the owner at the helm through human-in-the-loop approvals. Bank, payment, payroll, and accounting connections are mocked today.',
     thumb: helmFinanceImg,
     hero: helmFinanceImg,
     links: [{ label: 'GitHub', href: 'https://github.com/nekhabose/Helm-Finance-Agent' }],
@@ -147,14 +234,10 @@ export const projects = [
       'Pydantic',
       'Claude',
       'pytest',
-      'QuickBooks Online',
-      'Plaid',
-      'Stripe',
-      'Gusto',
-      'PostgreSQL (RLS)',
+      'Mock connectors (QuickBooks Online, Plaid, Stripe, Gusto)',
     ],
     metrics: [
-      'Four production-ready finance agents',
+      'Four working finance agents',
       'Deterministic 13-week cash forecast',
       'Human-in-the-loop approval queue',
       '110 passing tests, fully offline',
@@ -175,7 +258,7 @@ export const projects = [
     ],
     architectureFlow: [
       'Clients and API gateway',
-      'Integration connectors (QBO, Plaid, Stripe, Gusto)',
+      'Mock integration connectors (QBO, Plaid, Stripe, Gusto)',
       'Agent orchestrator and forecast engine',
       'Action and approval service',
       'Canonical ledger with audit and tenant isolation',
@@ -189,7 +272,7 @@ export const projects = [
     results: [
       'A complete V1 MVP where all four agents draft actions and route them through an approval queue, validated by 110 tests that run fully offline via a MockLLM with no API key.',
       'A deterministic forecast engine and append-only, citation-backed audit log that make every decision traceable and reproducible.',
-      'Normalizing connectors for QuickBooks Online, Plaid, Stripe, and Gusto, plus a policy engine and multi-tenant store with a clear path to Postgres row-level security.',
+      'Mock connectors that normalize production-shaped QuickBooks Online, Plaid, Stripe, and Gusto data, plus a policy engine and multi-tenant store with a clear path to Postgres row-level security.',
     ],
   },
   {
@@ -372,7 +455,7 @@ export const projects = [
     title: 'Call Proof',
     category: 'Bounded Inbound Voice Agent',
     short:
-      'Inbound-call voice agent for US home-services contractors that captures and books every job through a deterministic state machine, then keeps score on its own booking accuracy.',
+      'Inbound-call voice agent for US home-services contractors, designed to capture and book jobs through a deterministic state machine and keep score on its own booking accuracy. Built and tested in simulation; it has not taken a live call.',
     thumb: callproofImg,
     hero: callproofImg,
     links: [{ label: 'GitHub', href: 'https://github.com/nekhabose/Voice-agent-Call-proof' }],
@@ -387,9 +470,9 @@ export const projects = [
     ],
     metrics: [
       '1047 passing tests, 99.3% coverage',
-      '1.00 emergency recall',
-      'Books into Housecall Pro and Jobber',
-      'Self-scored booking accuracy',
+      '1.00 emergency recall on a labeled test set',
+      'Housecall Pro and Jobber adapters',
+      'No live calls yet',
     ],
     problem:
       'When a homeowner calls a plumber, HVAC shop, or electrician and nobody picks up, that missed call is a lost job worth hundreds of dollars. But the best ASR-to-LLM pipeline fills tool-call parameters correctly only about 60 percent of the time, and multi-step workflows collapse to 5 to 15 percent, so an open-ended voice agent walks straight into a wall.',
@@ -402,8 +485,8 @@ export const projects = [
     ],
     approach: [
       'Drove the whole call with a deterministic state machine that extracts one validated field per turn instead of asking the model to orchestrate tools.',
-      'Booked the job into the contractor’s existing CRM, Housecall Pro or Jobber, as a deterministic transaction with rollback after the call ends.',
-      'Ran a deterministic emergency classifier that never asks a model for permission, and recorded every booking the contractor later corrects as a labeled failure to publish real reliability.',
+      'Designed booking into the contractor’s existing CRM, Housecall Pro or Jobber, as a deterministic transaction with rollback after the call ends, tested against simulated CRM responses.',
+      'Ran a deterministic emergency classifier that never asks a model for permission, and built the pipeline to record every booking a contractor later corrects as a labeled failure.',
     ],
     architectureFlow: [
       'Inbound call and ASR',
@@ -419,9 +502,9 @@ export const projects = [
     ],
     resultsTitle: 'Capabilities delivered',
     results: [
-      'A bounded voice agent that answers missed calls and books jobs reliably where general agents collapse.',
-      'A 1.00-recall emergency classifier that warm-transfers danger cases without asking a model for permission.',
-      '1047 passing tests at 99.3 percent coverage, with self-scored, publishable booking accuracy per shop.',
+      'A bounded voice agent core that runs whole simulated calls end to end. Live telephony is not built yet.',
+      'An emergency classifier with 1.00 recall on its labeled test set that decides on a warm transfer without asking a model for permission.',
+      '1047 passing tests at 99.3 percent coverage, and a scoring pipeline that declines to publish an accuracy figure until there are real bookings to measure.',
     ],
   },
   {
@@ -878,7 +961,7 @@ export const education = [
 
 export const certifications = [
   {
-    title: 'Microsoft Certified: Azure AI Engineer Associate',
-    detail: 'Applied AI engineering credential aligned with enterprise AI solution delivery.',
+    title: 'Claude Code in Action',
+    detail: 'Anthropic · Mar 2026',
   },
 ];
